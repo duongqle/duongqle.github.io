@@ -53,7 +53,7 @@ footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color
   <p class="tldr">A powered knee–ankle prosthesis has many controller settings, and tuning them by hand for each user is slow work for a clinician. I build a simulated twin of one prosthesis user, train the twin's walking and the prosthesis controller together in simulation, and then test the trained controller on the user's real leg.</p>
 
   <figure style="margin:0">
-    <video src="assets/teaser_twin_decline.mp4" poster="assets/teaser_twin_decline_poster.jpg" autoplay muted loop playsinline aria-label="The simulated twin on a 5° decline with the baseline controller (left) and the personalized controller (right)."></video>
+    <video src="assets/teaser_twin_decline.mp4?v=20261202c" poster="assets/teaser_twin_decline_poster.jpg?v=20261202c" autoplay muted loop playsinline aria-label="The simulated twin on a 5° decline with the baseline controller (left) and the personalized controller (right)."></video>
     <figcaption class="cap">The simulated twin of one prosthesis user on a 5° decline, with the baseline controller (left) and the personalized controller (right). Simulation.</figcaption>
   </figure>
 
@@ -76,7 +76,7 @@ footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color
       <button class="tab" role="tab" aria-selected="false" data-v="ctrl3_s0x8_i5">Incline 5°</button>
       <button class="tab" role="tab" aria-selected="false" data-v="ctrl3_s0x8_d5">Decline 5°</button>
     </div>
-    <video id="ctrlv" src="assets/ctrl3_s0x8_i0.mp4" poster="assets/ctrl3_s0x8_i0_poster.png" autoplay muted loop playsinline></video>
+    <video id="ctrlv" src="assets/ctrl3_s0x8_i0.mp4?v=20261202c" poster="assets/ctrl3_s0x8_i0_poster.png?v=20261202c" autoplay muted loop playsinline></video>
     <p class="cap">Simulation, real time. The clip carries no labels: baseline (left), generic (middle), personalized (right).</p>
   </section>
 
@@ -95,7 +95,7 @@ footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color
       <button class="tab" role="tab" aria-selected="false" data-v="legwide_incline_5">Incline 5°</button>
       <button class="tab" role="tab" aria-selected="false" data-v="legwide_decline_5_s2">Decline 5° (session 2)</button>
     </div>
-    <video id="legv" src="assets/legwide_level_0x8.mp4" poster="assets/legwide_level_0x8_poster.jpg" autoplay muted loop playsinline></video>
+    <video id="legv" src="assets/legwide_level_0x8.mp4?v=20261202c" poster="assets/legwide_level_0x8_poster.jpg?v=20261202c" autoplay muted loop playsinline></video>
     <p class="cap">Hardware, real time; in each video both walks are from the same day. Left: baseline controller; right: personalized controller (level and incline: the final session, 1 December; decline: the second session, 24 November, with the first personalized controller). Top: the prosthetic side; bottom: the intact side, mirrored so both walk the same way. Watch the hips and the hand on the handrail. Each leg starts from its own heel strike. All four views pause together at the same phase of each leg's own stride, the baseline prosthetic knee's peak stance flexion, so the prosthetic knee can be compared with the intact knee and with the other controller. Faces and the lab are blurred.</p>
     <table class="tbl">
       <tr><th>Mean ± SD over five tasks (degrees)</th><th>Baseline</th><th>Personalized</th></tr>
@@ -121,14 +121,15 @@ footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color
 <footer>Contact: <a href="mailto:duongqle95@gmail.com">duongqle95@gmail.com</a> · <a href="../">duongqle.github.io</a></footer>
 
 <script>
+  var VER = '?v=20261202c';
   document.querySelectorAll('.tabs').forEach(function (g) {
     var vid = document.getElementById(g.dataset.target || 'ctrlv');
     var ext = (g.dataset.target === 'legv') ? '.jpg' : '.png';
     g.querySelectorAll('.tab').forEach(function (b) {
       b.addEventListener('click', function () {
         g.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-        vid.poster = 'assets/' + b.dataset.v + '_poster' + ext;
-        vid.src = 'assets/' + b.dataset.v + '.mp4';
+        vid.poster = 'assets/' + b.dataset.v + '_poster' + ext + VER;
+        vid.src = 'assets/' + b.dataset.v + '.mp4' + VER;
         vid.play && vid.play().catch(function () {});
       });
     });
