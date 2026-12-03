@@ -53,8 +53,8 @@ footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color
   <p class="tldr">A powered knee–ankle prosthesis has many controller settings, and tuning them by hand for each user is slow work for a clinician. I build a simulated twin of one prosthesis user, train the twin's walking and the prosthesis controller together in simulation, and then test the trained controller on the user's real leg.</p>
 
   <figure style="margin:0">
-    <video src="assets/teaser_twin_decline.mp4" poster="assets/teaser_twin_decline_poster.jpg" autoplay muted loop playsinline aria-label="The simulated twin walking down a 5° decline with the baseline and the personalized prosthesis controller."></video>
-    <figcaption class="cap">The twin of one prosthesis user on a 5° decline, with the baseline controller (left) and the personalized controller trained on the twin (right). Simulation; the real-leg videos are below.</figcaption>
+    <video src="assets/teaser_twin_decline.mp4" poster="assets/teaser_twin_decline_poster.jpg" autoplay muted loop playsinline aria-label="The simulated twin on a 5° decline with the baseline controller (left) and the personalized controller (right)."></video>
+    <figcaption class="cap">The simulated twin of one prosthesis user on a 5° decline, with the baseline controller (left) and the personalized controller (right). Simulation.</figcaption>
   </figure>
 
   <section>
@@ -89,18 +89,18 @@ footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color
       <div class="card"><b>5 of 5</b>tasks improved at the knee; the largest relative gain was on the 5° decline (40 %)</div>
     </div>
     <div class="tabs" role="tablist" data-target="legv">
-      <button class="tab" role="tab" aria-selected="true" data-v="legwide_decline_5">Decline 5°</button>
-      <button class="tab" role="tab" aria-selected="false" data-v="legwide_level_0x8">Level 0.8 m/s</button>
+      <button class="tab" role="tab" aria-selected="true" data-v="legwide_level_0x8">Level 0.8 m/s</button>
       <button class="tab" role="tab" aria-selected="false" data-v="legwide_level_1x0">Level 1.0 m/s</button>
       <button class="tab" role="tab" aria-selected="false" data-v="legwide_level_1x2">Level 1.2 m/s</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="legwide_incline_5">Incline 5°</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="legwide_decline_5">Decline 5°</button>
     </div>
-    <video id="legv" src="assets/legwide_decline_5.mp4" poster="assets/legwide_decline_5_poster.jpg" autoplay muted loop playsinline></video>
+    <video id="legv" src="assets/legwide_level_0x8.mp4" poster="assets/legwide_level_0x8_poster.jpg" autoplay muted loop playsinline></video>
     <p class="cap">Hardware, real time, both walks on the same day. Left: baseline controller; right: personalized controller (the second one trained on the twin). Top: the camera on the prosthetic side; bottom: the camera on the intact side. Watch the hips and the hand on the handrail. Each walk starts at its own prosthetic heel strike, and both pause together at mid-stance to show the prosthetic knee. Faces and the lab are blurred.</p>
     <table class="tbl">
       <tr><th>Mean ± SD over five tasks (degrees)</th><th>Baseline</th><th>Personalized</th></tr>
       <tr><td>Prosthetic knee error to the intact-side target</td><td>13.0 ± 1.8</td><td>9.0 ± 1.7</td></tr>
       <tr><td>Prosthetic vs intact knee, same walk</td><td>14.1 ± 2.1</td><td>10.9 ± 2.1</td></tr>
-      <tr><td>Prosthetic ankle error to the intact-side target</td><td>6.9 ± 2.3</td><td>7.7 ± 1.5</td></tr>
     </table>
     <p class="cap">RMS over the gait cycle of the difference between mean curves; the target is the user's intact side, recorded in the first session. One participant; numbers from the manuscript's tables.</p>
   </section>
