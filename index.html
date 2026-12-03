@@ -51,21 +51,24 @@
 
     <article class="card">
       <h3>A digital twin that co-trains a human walking policy with a prosthesis controller</h3>
-      <p class="meta"><span class="tag">2025–present</span> Dissertation, Aim 3 · manuscript in preparation</p>
+      <p class="meta"><span class="tag">2025–present</span> Manuscript in preparation</p>
       <p>A powered knee–ankle prosthesis is tuned by hand, in clinic, and every candidate setting costs the wearer a walking bout. I move that search into simulation. A whole-body MuJoCo / mjlab model of a person with transfemoral amputation carries a reinforcement-learning human policy that learns to walk by tracking recorded gait, on five tasks: level ground at 0.8, 1.0 and 1.2 m/s, and 5° incline and decline. The human policy and a learned knee–ankle controller then train together toward gait symmetry, with up to 4,096 environments in parallel on one GPU.</p>
       <p>To make the result survive the move to hardware, the knee's transmission damping is identified from a measured swing shortfall, and every commanded setpoint is bounded and smoothed the same way in simulation and on the leg. The learned controller was then walked on the prosthesis by the participant, and the twin's predictions were compared with hardware on both legs, joint by joint.</p>
       <p>On the real leg, the prosthetic knee moved toward the intact-side target; the ankle did not. The paper reports both.</p>
-      <!-- v1.1 (Fable ruling 2026-12-01): twin-only image, short results sentence, no YouTube link, no paper figure. -->
       <figure class="fig">
-        <div class="frame"><img src="assets/fig/twin-controllers.jpg" width="1200" height="675" alt="The simulated twin, a skeleton with a powered knee–ankle prosthesis, walking with three different prosthesis controllers."></div>
-        <figcaption>The simulated twin walking with three prosthesis controllers: baseline, generic and personalized (simulation).</figcaption>
+        <div class="frame"><video src="le2027/assets/teaser_twin_decline.mp4" poster="le2027/assets/teaser_twin_decline_poster.jpg" autoplay muted loop playsinline aria-label="The simulated twin walking down a 5° decline with the baseline and the personalized prosthesis controller."></video></div>
+        <figcaption>In simulation: the twin on a 5° decline, baseline controller (left) and personalized controller (right).</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><video src="le2027/assets/legwide_level_1x0.mp4" poster="le2027/assets/legwide_level_1x0_poster.jpg" autoplay muted loop playsinline aria-label="The real prosthesis on a treadmill at 1.0 m/s with the baseline and the personalized controller, recorded the same day."></video></div>
+        <figcaption>On the real leg, same day: baseline (left) and personalized (right) at 1.0 m/s, paused at mid-stance. Faces and the lab are blurred.</figcaption>
       </figure>
       <p class="meta"><a href="le2027/"><b>Project page, with videos</b></a></p>
     </article>
 
     <article class="card">
       <h3>A replay-constrained simulation for personalizing prosthesis controllers</h3>
-      <p class="meta"><span class="tag">2024–2026</span> Dissertation, Aim 2 · <a href="https://arxiv.org/abs/2607.22858">arXiv:2607.22858</a> · <a href="https://youtu.be/qjFDCWu8QsQ">Video</a></p>
+      <p class="meta"><span class="tag">2024–2026</span> <a href="https://arxiv.org/abs/2607.22858">arXiv:2607.22858</a> · <a href="https://youtu.be/qjFDCWu8QsQ">Video</a></p>
       <p>Simulating a person walking with a prosthesis fails on the human, whose control adapts continuously. This simulator replays the participant's measured hip motion and ground reaction as boundary conditions and simulates only the knee–ankle impedance dynamics in MuJoCo, so no neuromuscular model is needed. A deep RL policy (TD3) then personalizes the stance-phase impedance of both joints at once.</p>
       <ul class="stats">
         <li><b>r ≥ 0.96</b><span>simulated controller rankings vs hardware, in stance at one walking speed, three participants</span></li>
@@ -76,7 +79,7 @@
 
     <article class="card">
       <h3>Transfer learning for data-efficient locomotion-intent prediction</h3>
-      <p class="meta"><span class="tag">2022–2024</span> Dissertation, Aim 1 · IEEE Robotics and Automation Letters, 2024 · <a href="https://doi.org/10.1109/LRA.2024.3379800">doi</a></p>
+      <p class="meta"><span class="tag">2022–2024</span> IEEE Robotics and Automation Letters, 2024 · <a href="https://doi.org/10.1109/LRA.2024.3379800">doi</a></p>
       <p>Convolutional classifiers pre-trained on other users and fine-tuned on a new one approach the overall error of a subject-dependent model with about ten walking circuits instead of roughly 35 (offline, four prosthesis users).</p>
     </article>
   </section>
