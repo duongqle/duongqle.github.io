@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duong Q. Le</title>
+<meta name="description" content="Duong Q. Le, PhD candidate in Robotics at the University of Michigan: reinforcement learning for locomotion, digital twins and sim-to-real transfer on a powered knee–ankle prosthesis.">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Duong Q. Le</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><button id="theme" type="button" aria-label="Toggle color theme">Theme</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero" style="border-top:0">
+    <h1>Duong Q. Le</h1>
+    <p class="viet">Lê Quang Dương</p>
+    <p class="tag">PhD Candidate, Robotics · University of Michigan, Ann Arbor</p>
+    <p class="labs">Locomotor Control Systems Laboratory (Prof. Robert D. Gregg) and Computational Autonomy and Robotics Laboratory (Prof. Maani Ghaffari) · defense January 2027</p>
+    <p class="lead">I work on reinforcement learning for locomotion and on moving learned controllers from simulation to hardware. I train whole-body walking policies from recorded gait in GPU-parallel MuJoCo simulation, co-train them with a robotic leg's controller, and deploy the result on a powered knee–ankle prosthesis behind a verified safety filter. Before learning, I worked on impedance control, LQR/MPC and system identification for gimbals, gyroscopic rigs and satellites.</p>
+    <p class="lead"><b>Open to roles</b> in robot learning, RL for locomotion and sim-to-real, starting early 2027 after my defense.</p>
+    <ul class="links">
+      <li><a class="cv" href="assets/Le_Duong_CV_2026_web.pdf">CV (PDF)</a></li>
+      <li><a href="le2027/">Digital-twin project</a></li>
+      <li><a href="mailto:duongqle95@gmail.com">duongqle95@gmail.com</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=ElxP644AAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/duongqle">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/lequangduong/">LinkedIn</a></li>
+    </ul>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+
+    <article class="card">
+      <h3>A digital twin that co-trains a human walking policy with a prosthesis controller</h3>
+      <p class="meta"><span class="tag">2025–present</span> Dissertation, Aim 3 · manuscript in preparation</p>
+      <p>A powered knee–ankle prosthesis is tuned by hand, in clinic, and every candidate setting costs the wearer a walking bout. I move that search into simulation. A whole-body MuJoCo / mjlab model of a person with transfemoral amputation carries a reinforcement-learning human policy that learns to walk by tracking recorded gait, on five tasks: level ground at 0.8, 1.0 and 1.2 m/s, and 5° incline and decline. The human policy and a learned knee–ankle controller then train together toward gait symmetry, with up to 4,096 environments in parallel on one GPU.</p>
+      <p>To make the result survive the move to hardware, the knee's transmission damping is identified from a measured swing shortfall, and every commanded setpoint is bounded and smoothed the same way in simulation and on the leg. The learned controller was then walked on the prosthesis by the participant, and the twin's predictions were compared with hardware on both legs, joint by joint.</p>
+      <p>On the real leg, the prosthetic knee moved toward the intact-side target; the ankle did not. The paper reports both.</p>
+      <!-- v1.1 (Fable ruling 2026-12-01): twin-only image, short results sentence, no YouTube link, no paper figure. -->
+      <figure class="fig">
+        <div class="frame"><img src="assets/fig/twin-controllers.jpg" width="1200" height="675" alt="The simulated twin, a skeleton with a powered knee–ankle prosthesis, walking with three different prosthesis controllers."></div>
+        <figcaption>The simulated twin walking with three prosthesis controllers: baseline, generic and personalized (simulation).</figcaption>
+      </figure>
+      <p class="meta"><a href="le2027/"><b>Project page, with videos</b></a></p>
+    </article>
+
+    <article class="card">
+      <h3>A replay-constrained simulation for personalizing prosthesis controllers</h3>
+      <p class="meta"><span class="tag">2024–2026</span> Dissertation, Aim 2 · <a href="https://arxiv.org/abs/2607.22858">arXiv:2607.22858</a> · <a href="https://youtu.be/qjFDCWu8QsQ">Video</a></p>
+      <p>Simulating a person walking with a prosthesis fails on the human, whose control adapts continuously. This simulator replays the participant's measured hip motion and ground reaction as boundary conditions and simulates only the knee–ankle impedance dynamics in MuJoCo, so no neuromuscular model is needed. A deep RL policy (TD3) then personalizes the stance-phase impedance of both joints at once.</p>
+      <ul class="stats">
+        <li><b>r ≥ 0.96</b><span>simulated controller rankings vs hardware, in stance at one walking speed, three participants</span></li>
+        <li><b>+42–59 %</b><span>reward over the unpersonalized baseline</span></li>
+        <li><b>24</b><span>impedance coefficients tuned at once</span></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Transfer learning for data-efficient locomotion-intent prediction</h3>
+      <p class="meta"><span class="tag">2022–2024</span> Dissertation, Aim 1 · IEEE Robotics and Automation Letters, 2024 · <a href="https://doi.org/10.1109/LRA.2024.3379800">doi</a></p>
+      <p>Convolutional classifiers pre-trained on other users and fine-tuned on a new one approach the overall error of a subject-dependent model with about ten walking circuits instead of roughly 35 (offline, four prosthesis users).</p>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="rows">
+      <dt>Robot learning</dt><dd>Deep RL (PPO, TD3, SAC), motion tracking (mjlab, BeyondMimic), co-training of two policies, asymmetric actor–critic, reward and curriculum design, CMA-ES, transfer learning; PyTorch.</dd>
+      <dt>Simulation</dt><dd>MuJoCo and mjlab with thousands of parallel GPU environments, contact modeling, retargeting and OpenSim scaling, data-driven replay simulation.</dd>
+      <dt>Sim-to-real</dt><dd>Actuator system identification, safety filters, controller export to embedded MATLAB firmware, joint-by-joint comparison with hardware.</dd>
+      <dt>Control</dt><dd>Impedance and phase-based control of a robotic leg, LQR, LQG, MPC, sliding mode.</dd>
+      <dt>Tools</dt><dd>Python, C/C++, MATLAB/Simulink, Linux, Git.</dd>
+    </dl>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li><span class="me">D. Le</span>, R. Posh, S. Cheng, M. Ghaffari, and R. D. Gregg, “A replay-constrained simulation framework for personalization of powered knee–ankle prosthesis controllers,” <a href="https://arxiv.org/abs/2607.22858">arXiv:2607.22858</a>, 2026.</li>
+      <li><span class="me">D. Le</span>, S. Cheng, R. D. Gregg, and M. Ghaffari, “Transfer learning for efficient intent prediction in lower-limb prosthetics: a strategy for limited datasets,” <span class="venue">IEEE Robotics and Automation Letters</span>, vol. 9, no. 5, pp. 4321–4328, 2024. <a href="https://doi.org/10.1109/LRA.2024.3379800">doi:10.1109/LRA.2024.3379800</a></li>
+      <li><span class="me">D. Le</span>, S. Cheng, R. D. Gregg, and M. Ghaffari, “Deep convolutional neural network and transfer learning for locomotion intent prediction,” <a href="https://arxiv.org/abs/2209.12365">arXiv:2209.12365</a>, 2022.</li>
+    </ol>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <dl class="rows">
+      <dt>2021 – 2027</dt><dd>PhD in Robotics, University of Michigan, Ann Arbor (defense January 2027). Advisors: Robert D. Gregg and Maani Ghaffari.</dd>
+      <dt>Fall 2026</dt><dd>Graduate Student Instructor, ROB 510, University of Michigan.</dd>
+      <dt>2020 – 2021</dt><dd>Satellite Dynamics Engineer, Viettel Aerospace Institute, Vietnam.</dd>
+      <dt>2018 – 2020</dt><dd>M.Eng. in Mechanical Engineering, Sejong University, South Korea.</dd>
+      <dt>2013 – 2018</dt><dd>B.Eng. in Mechatronics Engineering, Hanoi University of Science and Technology, Vietnam.</dd>
+      <dt>Service</dt><dd>Reviewer for IEEE T-RO, RA-L, T-MRB, ICRA and BioRob (8 reviews, 2023–2026).</dd>
+      <dt>Awards</dt><dd>Vingroup Scholarship for graduate study (2020); Vietnam Education Foundation 2.0 (2020).</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Duong Q. Le</div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var cur = root.getAttribute('data-theme');
+      var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var next = (cur || sys) === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

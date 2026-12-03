@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosthesis Digital Twin</title>
+<meta name="description" content="A digital twin of one prosthesis user: an RL human policy and a knee–ankle prosthesis controller are trained together in simulation, then the controller is tested on the real leg.">
+<style>
+:root{--bg:#fff;--ink:#1b1b19;--mute:#5f5f5a;--line:#e3e3dd;--soft:#f6f6f2;--accent:#0f766e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1216;--ink:#e7e9ec;--mute:#9aa4b1;--line:#262c34;--soft:#171b21;--accent:#5fc9bd}}
+:root[data-theme="dark"]{--bg:#0f1216;--ink:#e7e9ec;--mute:#9aa4b1;--line:#262c34;--soft:#171b21;--accent:#5fc9bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+header{max-width:960px;margin:0 auto;padding:40px 16px 8px;text-align:center}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.2;margin:0 0 12px}
+.authors{color:var(--mute);margin:0 0 16px;font-size:16px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font-weight:600;font-size:14px;text-decoration:none;color:#fff;background:#2b2b28;border-radius:999px;padding:9px 18px}
+main{max-width:960px;margin:0 auto;padding:0 16px 56px}
+.tldr{font-size:19px;max-width:820px;margin:22px auto 24px;text-align:center}
+img,video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.cap{font-size:14px;color:var(--mute);margin:6px 2px 0}
+section{margin:48px 0 0}
+h2{font-size:23px;margin:0 0 6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+@media (max-width:720px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{font-size:16px;margin:0 0 6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tab{font:600 13px system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tab[aria-selected="true"]{background:#2b2b28;color:#fff;border-color:#2b2b28}
+footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute)}
+.tbl{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.big .card{flex:1 1 220px;text-align:center}
+.big b{display:block;font-size:30px;line-height:1.2;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>A digital twin that trains a prosthesis controller for one person</h1>
+  <p class="authors"><a href="../">Duong Q. Le</a> · University of Michigan · manuscript in preparation</p>
+  <div class="btns">
+    <a class="btn" href="../">Personal page</a>
+    <a class="btn" href="../assets/Le_Duong_CV_2026_web.pdf">CV</a>
+  </div>
+</header>
+
+<main>
+  <p class="tldr">A powered knee–ankle prosthesis has many controller settings, and tuning them by hand for each user is slow work for a clinician. I build a simulated twin of one prosthesis user, train the twin's walking and the prosthesis controller together in simulation, and then test the trained controller on the user's real leg.</p>
+
+  <figure style="margin:0">
+    <img src="assets/twin-controllers.jpg" width="1200" height="675" alt="The simulated twin, a skeleton with a powered knee–ankle prosthesis, walking with three different prosthesis controllers.">
+    <figcaption class="cap">The simulated twin of one prosthesis user, walking with three prosthesis controllers (simulation).</figcaption>
+  </figure>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid3">
+      <div class="card"><h3>1 · A twin of the user</h3>A whole-body MuJoCo / mjlab model of a person with transfemoral amputation, carrying a model of the real prosthesis. An RL human policy learns to walk by tracking recorded gait, on five tasks: level ground at 0.8, 1.0 and 1.2 m/s, and 5° incline and decline.</div>
+      <div class="card"><h3>2 · Co-training</h3>The human policy and a learned knee–ankle controller train together toward gait symmetry, with up to 4,096 environments in parallel on one GPU. The knee's transmission damping is identified from the real leg's swing, to close the gap between simulated and real knee motion.</div>
+      <div class="card"><h3>3 · On the real leg</h3>Every setpoint is bounded and smoothed the same way in simulation and on the leg. The trained controller is then walked by the user, and the twin's predictions are compared with hardware on both legs, joint by joint.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three controllers on the same twin</h2>
+    <p>The same twin body walks with three prosthesis controllers; its walking policy was trained with each controller. Left to right: the baseline controller, a generic controller trained on population data, and a personalized controller trained on this user's twin.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-v="ctrl3_s0x8_i0">Level 0.8 m/s</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="ctrl3_s1_i0">Level 1.0 m/s</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="ctrl3_s1x2_i0">Level 1.2 m/s</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="ctrl3_s0x8_i5">Incline 5°</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="ctrl3_s0x8_d5">Decline 5°</button>
+    </div>
+    <video id="ctrlv" src="assets/ctrl3_s0x8_i0.mp4" poster="assets/ctrl3_s0x8_i0_poster.png" autoplay muted loop playsinline></video>
+    <p class="cap">Simulation, real time. The clip carries no labels: baseline (left), generic (middle), personalized (right).</p>
+  </section>
+
+  <section>
+    <h2>On the real leg</h2>
+    <p>In the final session the user walked the five tasks twice on the powered prosthesis: once with the baseline controller and once with the personalized controller trained on the twin. The personalized controller brought the prosthetic knee closer to the intact-side knee; the ankle did not improve (its error rose slightly).</p>
+    <div class="big">
+      <div class="card"><b>13.0° → 9.0°</b>Prosthetic knee error to the intact-side target, baseline → personalized</div>
+      <div class="card"><b>−4.0° ± 0.8°</b>Change per task, mean ± SD over the five tasks</div>
+      <div class="card"><b>5 of 5</b>tasks improved at the knee; the largest relative gain was on the 5° decline (40 %)</div>
+    </div>
+    <div class="tabs" role="tablist" data-target="legv">
+      <button class="tab" role="tab" aria-selected="true" data-v="legwide_decline_5">Decline 5°</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="legwide_level_0x8">Level 0.8 m/s</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="legwide_level_1x0">Level 1.0 m/s</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="legwide_level_1x2">Level 1.2 m/s</button>
+    </div>
+    <video id="legv" src="assets/legwide_decline_5.mp4" poster="assets/legwide_decline_5_poster.jpg" autoplay muted loop playsinline></video>
+    <p class="cap">Hardware, real time, both walks on the same day. Left: baseline controller; right: personalized controller (the second one trained on the twin). Top: the camera on the prosthetic side; bottom: the camera on the intact side. Watch the hips and the hand on the handrail. Each walk starts at its own prosthetic heel strike, and both pause together at mid-stance to show the prosthetic knee. Faces and the lab are blurred.</p>
+    <table class="tbl">
+      <tr><th>Mean ± SD over five tasks (degrees)</th><th>Baseline</th><th>Personalized</th></tr>
+      <tr><td>Prosthetic knee error to the intact-side target</td><td>13.0 ± 1.8</td><td>9.0 ± 1.7</td></tr>
+      <tr><td>Prosthetic vs intact knee, same walk</td><td>14.1 ± 2.1</td><td>10.9 ± 2.1</td></tr>
+      <tr><td>Prosthetic ankle error to the intact-side target</td><td>6.9 ± 2.3</td><td>7.7 ± 1.5</td></tr>
+    </table>
+    <p class="cap">RMS over the gait cycle of the difference between mean curves; the target is the user's intact side, recorded in the first session. One participant; numbers from the manuscript's tables.</p>
+  </section>
+
+  <section>
+    <h2>What transferred, and what did not</h2>
+    <p>The knee transferred: in every task the personalized controller moved the prosthetic knee toward the intact-side target. The ankle did not: its error rose slightly. The paper reports both and discusses possible reasons.</p>
+  </section>
+
+  <section>
+    <h2>Earlier work</h2>
+    <p>A replay-constrained simulation that personalizes knee–ankle impedance without a neuromuscular model; its controller rankings in stance at one walking speed matched hardware in three participants. <a href="https://arxiv.org/abs/2607.22858">arXiv:2607.22858</a> · <a href="https://youtu.be/qjFDCWu8QsQ">video</a></p>
+  </section>
+
+  <p class="note" style="margin-top:40px">Updated 2 December 2026 with the final hardware session. More videos and figures will follow as the paper is finalized.</p>
+</main>
+
+<footer>Contact: <a href="mailto:duongqle95@gmail.com">duongqle95@gmail.com</a> · <a href="../">duongqle.github.io</a></footer>
+
+<script>
+  document.querySelectorAll('.tabs').forEach(function (g) {
+    var vid = document.getElementById(g.dataset.target || 'ctrlv');
+    var ext = (g.dataset.target === 'legv') ? '.jpg' : '.png';
+    g.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        g.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        vid.poster = 'assets/' + b.dataset.v + '_poster' + ext;
+        vid.src = 'assets/' + b.dataset.v + '.mp4';
+        vid.play && vid.play().catch(function () {});
+      });
+    });
+  });
+</script>
+</body>
+</html>
