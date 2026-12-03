@@ -116,6 +116,10 @@ figure.fig .frame {
 }
 figure.fig img { margin: 0 auto; }
 figure.fig video { width: 100%; height: auto; display: block; border-radius: 6px; }
+.vidrow { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: center; margin: 16px 0 4px; }
+.vidrow figure.fig { margin: 0; }
+.vidrow figure.fig .frame { padding: 6px; }
+@media (max-width: 640px) { .vidrow { grid-template-columns: 1fr; } }
 figure.fig figcaption { color: var(--fg-muted); font-size: 0.85rem; margin-top: 6px; line-height: 1.45; }
 .figrow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 640px) { .figrow { grid-template-columns: 1fr; } }

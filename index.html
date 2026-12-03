@@ -55,6 +55,7 @@
       <p>A powered knee–ankle prosthesis is tuned by hand, in clinic, and every candidate setting costs the wearer a walking bout. I move that search into simulation. A whole-body MuJoCo / mjlab model of a person with transfemoral amputation carries a reinforcement-learning human policy that learns to walk by tracking recorded gait, on five tasks: level ground at 0.8, 1.0 and 1.2 m/s, and 5° incline and decline. The human policy and a learned knee–ankle controller then train together toward gait symmetry, with up to 4,096 environments in parallel on one GPU.</p>
       <p>To make the result survive the move to hardware, the knee's transmission damping is identified from a measured swing shortfall, and every commanded setpoint is bounded and smoothed the same way in simulation and on the leg. The learned controller was then walked on the prosthesis by the participant, and the twin's predictions were compared with hardware on both legs, joint by joint.</p>
       <p>On the real leg, the prosthetic knee moved toward the intact-side target; the ankle did not. The paper reports both.</p>
+      <div class="vidrow">
       <figure class="fig">
         <div class="frame"><video src="le2027/assets/teaser_twin_decline.mp4" poster="le2027/assets/teaser_twin_decline_poster.jpg" autoplay muted loop playsinline aria-label="The simulated twin walking down a 5° decline with the baseline and the personalized prosthesis controller."></video></div>
         <figcaption>In simulation: the twin on a 5° decline, baseline controller (left) and personalized controller (right).</figcaption>
@@ -63,6 +64,7 @@
         <div class="frame"><video src="le2027/assets/legwide_level_1x0.mp4" poster="le2027/assets/legwide_level_1x0_poster.jpg" autoplay muted loop playsinline aria-label="The real prosthesis on a treadmill at 1.0 m/s with the baseline and the personalized controller, recorded the same day."></video></div>
         <figcaption>On the real leg, same day: baseline (left) and personalized (right) at 1.0 m/s, paused at mid-stance. Faces and the lab are blurred.</figcaption>
       </figure>
+      </div>
       <p class="meta"><a href="le2027/"><b>Project page, with videos</b></a></p>
     </article>
 
